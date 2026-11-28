@@ -287,7 +287,7 @@ function Checkout() {
       };
 
       const response = await axios.post(
-        "http://localhost:5000/api/orders",
+        "https://vayukart-backend.onrender.com/api/orders",
         orderPayload,
         {
           headers: {

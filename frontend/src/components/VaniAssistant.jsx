@@ -17,7 +17,7 @@ import { useTheme } from "./ThemeContext";
 import { useCart } from "./CartContext";
 import VaniAvatar from "./VaniAvatar";
 
-const API_URL = "http://localhost:5000/api/vani/chat";
+const API_URL = "https://vayukart-backend.onrender.com/api/vani/chat";
 
 const getSpeechLanguage = (language) => {
   if (language === "Hindi" || language === "Hinglish") return "hi-IN";

@@ -24,7 +24,7 @@ import {
 } from "lucide-react";
 import { useTheme } from "../components/ThemeContext";
 
-const API_URL = "http://localhost:5000/api/admin";
+const API_URL = "https://vayukart-backend.onrender.com/api/admin";
 
 const statusStyles = {
   pending: "bg-amber-500/10 text-amber-600 border-amber-500/20",
@@ -573,7 +573,7 @@ function OrdersManagement() {
                             src={
                               item.image.startsWith("http")
                                 ? item.image
-                                : `http://localhost:5000${item.image}`
+                                : `https://vayukart-backend.onrender.com${item.image}`
                             }
                             alt={item.name}
                             className="h-full w-full object-contain"

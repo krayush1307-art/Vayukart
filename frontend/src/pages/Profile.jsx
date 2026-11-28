@@ -124,7 +124,7 @@ function Profile() {
       }
 
       const response = await axios.get(
-        "http://localhost:5000/api/orders/my-orders",
+        "https://vayukart-backend.onrender.com/api/orders/my-orders",
         {
           headers: {
             Authorization: `Bearer ${token}`,

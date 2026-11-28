@@ -1,4 +1,3 @@
-
 import { useMemo, useState, useEffect } from "react";
 import axios from "axios";
 import { Link, useSearchParams } from "react-router-dom";
@@ -28,7 +27,7 @@ import electronicsImg from "../assets/categories/electronics.png";
 import fashionImg from "../assets/categories/fashion.png";
 import homeImg from "../assets/categories/home-living.png";
 
-const API_URL = "http://localhost:5000/api/products";
+const API_URL = "https://vayukart-backend.onrender.com/api/products";
 
 const productExtras = {
   1: { oldPrice: 3999, rating: 4.8, reviews: 248, tag: "BESTSELLER" },
@@ -113,9 +112,7 @@ function Products() {
     setSelectedBrands([]);
     setMinRating(0);
 
-    setSort(
-      sortQuery === "newest" ? "newest" : "featured"
-    );
+    setSort(sortQuery === "newest" ? "newest" : "featured");
 
     if (
       budgetQuery !== null &&
@@ -162,7 +159,7 @@ function Products() {
             id,
             price: parsePrice(product.price),
             oldPrice: parsePrice(
-              extras.oldPrice || product.oldPrice || product.price
+              extras.oldPrice || product.oldPrice || product.price,
             ),
             rating: extras.rating || product.rating || 0,
             reviews: extras.reviews || product.reviews || 0,
@@ -177,7 +174,7 @@ function Products() {
 
           setApiError(
             error.response?.data?.message ||
-              "Unable to load products. Please try again."
+              "Unable to load products. Please try again.",
           );
         }
       } finally {
@@ -196,7 +193,7 @@ function Products() {
     () => [
       ...new Set(products.map((product) => product.brand).filter(Boolean)),
     ],
-    [products]
+    [products],
   );
 
   const categories = useMemo(
@@ -204,7 +201,7 @@ function Products() {
       "All Products",
       ...new Set(products.map((product) => product.category).filter(Boolean)),
     ],
-    [products]
+    [products],
   );
 
   const matchingProducts = useMemo(() => {
@@ -216,7 +213,7 @@ function Products() {
         [product.name, product.category, product.brand, product.description]
           .filter(Boolean)
           .some((value) =>
-            String(value).toLowerCase().includes(normalizedSearch)
+            String(value).toLowerCase().includes(normalizedSearch),
           );
 
       const matchesCategory =
@@ -224,17 +221,11 @@ function Products() {
         product.category?.toLowerCase() === category.toLowerCase();
 
       const matchesBrand =
-        selectedBrands.length === 0 ||
-        selectedBrands.includes(product.brand);
+        selectedBrands.length === 0 || selectedBrands.includes(product.brand);
 
       const matchesRating = product.rating >= minRating;
 
-      return (
-        matchesSearch &&
-        matchesCategory &&
-        matchesBrand &&
-        matchesRating
-      );
+      return matchesSearch && matchesCategory && matchesBrand && matchesRating;
     });
   }, [products, search, category, selectedBrands, minRating]);
 
@@ -273,7 +264,7 @@ function Products() {
     setSelectedBrands((current) =>
       current.includes(brand)
         ? current.filter((item) => item !== brand)
-        : [...current, brand]
+        : [...current, brand],
     );
   };
 
@@ -310,7 +301,7 @@ function Products() {
     const discount =
       product.oldPrice > product.price
         ? Math.round(
-            ((product.oldPrice - product.price) / product.oldPrice) * 100
+            ((product.oldPrice - product.price) / product.oldPrice) * 100,
           )
         : 0;
 
@@ -340,9 +331,7 @@ function Products() {
               className="relative z-10 h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
             />
           ) : (
-            <div className={`text-xs ${mutedText}`}>
-              No image available
-            </div>
+            <div className={`text-xs ${mutedText}`}>No image available</div>
           )}
 
           <span className="absolute left-2 top-2 z-20 max-w-[75%] truncate rounded-full bg-blue-600 px-2 py-1 text-[8px] font-bold tracking-wide text-white sm:left-4 sm:top-4 sm:px-3 sm:text-[10px]">
@@ -379,7 +368,9 @@ function Products() {
             {product.category}
           </p>
 
-          <h2 className={`mt-2 min-h-10 break-words text-sm font-semibold leading-5 sm:min-h-12 sm:text-base sm:leading-6 ${headingText}`}>
+          <h2
+            className={`mt-2 min-h-10 break-words text-sm font-semibold leading-5 sm:min-h-12 sm:text-base sm:leading-6 ${headingText}`}
+          >
             <Link
               to={`/products/${product.id}`}
               className="transition-colors hover:text-blue-500"
@@ -414,7 +405,9 @@ function Products() {
             </span>
 
             {product.oldPrice > product.price && (
-              <span className={`text-[10px] line-through sm:text-xs ${mutedText}`}>
+              <span
+                className={`text-[10px] line-through sm:text-xs ${mutedText}`}
+              >
                 ₹{product.oldPrice.toLocaleString("en-IN")}
               </span>
             )}
@@ -425,9 +418,7 @@ function Products() {
               product.stock > 0 ? "text-emerald-500" : "text-rose-500"
             }`}
           >
-            {product.stock > 0
-              ? `${product.stock} in stock`
-              : "Out of stock"}
+            {product.stock > 0 ? `${product.stock} in stock` : "Out of stock"}
           </p>
 
           <div
@@ -533,10 +524,10 @@ function Products() {
         </div>
       </div>
 
-      <div className={`border-t pt-6 ${isDark ? "border-white/10" : "border-slate-100"}`}>
-        <h3 className={`mb-4 text-sm font-semibold ${headingText}`}>
-          Brand
-        </h3>
+      <div
+        className={`border-t pt-6 ${isDark ? "border-white/10" : "border-slate-100"}`}
+      >
+        <h3 className={`mb-4 text-sm font-semibold ${headingText}`}>Brand</h3>
 
         <div className="space-y-3">
           {brands.map((brand) => (
@@ -556,7 +547,9 @@ function Products() {
         </div>
       </div>
 
-      <div className={`border-t pt-6 ${isDark ? "border-white/10" : "border-slate-100"}`}>
+      <div
+        className={`border-t pt-6 ${isDark ? "border-white/10" : "border-slate-100"}`}
+      >
         <div className="mb-4 flex items-center justify-between gap-2">
           <h3 className={`text-sm font-semibold ${headingText}`}>
             Maximum Price
@@ -583,7 +576,9 @@ function Products() {
         </div>
       </div>
 
-      <div className={`border-t pt-6 ${isDark ? "border-white/10" : "border-slate-100"}`}>
+      <div
+        className={`border-t pt-6 ${isDark ? "border-white/10" : "border-slate-100"}`}
+      >
         <h3 className={`mb-4 text-sm font-semibold ${headingText}`}>
           Customer Rating
         </h3>
@@ -645,7 +640,9 @@ function Products() {
                   : "Explore Products"}
             </h1>
 
-            <p className={`mt-3 max-w-xl text-xs leading-6 sm:text-sm ${mutedText}`}>
+            <p
+              className={`mt-3 max-w-xl text-xs leading-6 sm:text-sm ${mutedText}`}
+            >
               {isOffersPage
                 ? "Discover products with special discounts and great deals."
                 : isNewArrivals
@@ -654,7 +651,9 @@ function Products() {
             </p>
           </div>
 
-          <div className={`flex h-11 w-full min-w-0 items-center gap-3 rounded-xl border px-3 sm:h-12 sm:px-4 md:max-w-sm ${surface}`}>
+          <div
+            className={`flex h-11 w-full min-w-0 items-center gap-3 rounded-xl border px-3 sm:h-12 sm:px-4 md:max-w-sm ${surface}`}
+          >
             <Search size={18} className={`shrink-0 ${mutedText}`} />
 
             <input
@@ -684,13 +683,14 @@ function Products() {
       {/* PRODUCTS */}
 
       <section className="mx-auto w-full max-w-7xl min-w-0 px-4 pb-12 sm:px-8 sm:pb-20 lg:px-10">
-
         {hasVaniSearch && (
-          <div className={`mb-6 flex items-start gap-3 rounded-xl border p-3 sm:mb-7 sm:rounded-2xl sm:p-4 ${
-            isDark
-              ? "border-blue-400/20 bg-blue-500/10"
-              : "border-blue-100 bg-blue-50"
-          }`}>
+          <div
+            className={`mb-6 flex items-start gap-3 rounded-xl border p-3 sm:mb-7 sm:rounded-2xl sm:p-4 ${
+              isDark
+                ? "border-blue-400/20 bg-blue-500/10"
+                : "border-blue-100 bg-blue-50"
+            }`}
+          >
             <Sparkles className="mt-0.5 shrink-0 text-blue-500" size={20} />
 
             <div className="min-w-0">
@@ -717,7 +717,6 @@ function Products() {
               <span className="inline-flex items-center gap-2 rounded-full bg-emerald-500/10 px-3 py-2 text-xs font-semibold text-emerald-500">
                 <Tag size={14} />
                 Offers only
-
                 <button
                   onClick={() => {
                     setOfferOnly(false);
@@ -763,7 +762,9 @@ function Products() {
               Filters
             </button>
 
-            <div className={`flex min-w-0 items-center gap-1.5 rounded-lg border px-2 py-2 sm:gap-2 sm:px-3 ${surface}`}>
+            <div
+              className={`flex min-w-0 items-center gap-1.5 rounded-lg border px-2 py-2 sm:gap-2 sm:px-3 ${surface}`}
+            >
               <ArrowUpDown size={14} className={`shrink-0 ${mutedText}`} />
 
               <select
@@ -784,15 +785,15 @@ function Products() {
         </div>
 
         <div className="grid min-w-0 gap-5 lg:grid-cols-[235px_minmax(0,1fr)] lg:gap-7">
-
           {/* DESKTOP FILTERS */}
 
-          <aside className={`hidden h-fit rounded-2xl border p-6 lg:sticky lg:top-24 lg:block ${surface}`}>
+          <aside
+            className={`hidden h-fit rounded-2xl border p-6 lg:sticky lg:top-24 lg:block ${surface}`}
+          >
             <FilterPanel />
           </aside>
 
           <div className="min-w-0">
-
             {loading ? (
               <div className="grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-3">
                 {[1, 2, 3, 4, 5, 6].map((item) => (
@@ -807,7 +808,9 @@ function Products() {
                 ))}
               </div>
             ) : apiError ? (
-              <div className={`rounded-2xl border px-5 py-14 text-center sm:px-6 sm:py-20 ${surface}`}>
+              <div
+                className={`rounded-2xl border px-5 py-14 text-center sm:px-6 sm:py-20 ${surface}`}
+              >
                 <h3 className={`text-base font-bold sm:text-lg ${headingText}`}>
                   Unable to load products
                 </h3>
@@ -830,7 +833,9 @@ function Products() {
                 ))}
               </div>
             ) : (
-              <div className={`rounded-2xl border px-5 py-14 text-center sm:px-6 sm:py-20 ${surface}`}>
+              <div
+                className={`rounded-2xl border px-5 py-14 text-center sm:px-6 sm:py-20 ${surface}`}
+              >
                 <Search size={30} className={`mx-auto mb-4 ${mutedText}`} />
 
                 <h3 className={`text-base font-bold sm:text-lg ${headingText}`}>
@@ -864,7 +869,9 @@ function Products() {
                       A little above your budget
                     </p>
 
-                    <h2 className={`mt-2 text-lg font-bold sm:text-xl ${headingText}`}>
+                    <h2
+                      className={`mt-2 text-lg font-bold sm:text-xl ${headingText}`}
+                    >
                       More options worth exploring
                     </h2>
 
@@ -903,9 +910,11 @@ function Products() {
               isDark ? "bg-[#0E1729]" : "bg-white"
             }`}
           >
-            <div className={`flex shrink-0 items-center justify-between border-b p-5 ${
-              isDark ? "border-white/10" : "border-slate-100"
-            }`}>
+            <div
+              className={`flex shrink-0 items-center justify-between border-b p-5 ${
+                isDark ? "border-white/10" : "border-slate-100"
+              }`}
+            >
               <div>
                 <h2 className={`text-lg font-bold ${headingText}`}>
                   Refine Products
@@ -931,9 +940,13 @@ function Products() {
               <FilterPanel />
             </div>
 
-            <div className={`shrink-0 border-t p-4 ${
-              isDark ? "border-white/10 bg-[#0E1729]" : "border-slate-100 bg-white"
-            }`}>
+            <div
+              className={`shrink-0 border-t p-4 ${
+                isDark
+                  ? "border-white/10 bg-[#0E1729]"
+                  : "border-slate-100 bg-white"
+              }`}
+            >
               <button
                 onClick={() => setMobileFiltersOpen(false)}
                 className="w-full rounded-xl bg-blue-600 py-3.5 text-sm font-semibold text-white transition hover:bg-blue-700"

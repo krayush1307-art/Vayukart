@@ -17,7 +17,7 @@ import {
 
 import { useTheme } from "../components/ThemeContext";
 
-const API_URL = "http://localhost:5000/api/products";
+const API_URL = "https://vayukart-backend.onrender.com/api/products";
 
 const emptyForm = {
   name: "",

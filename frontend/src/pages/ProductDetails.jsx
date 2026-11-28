@@ -82,7 +82,7 @@ function ProductDetails() {
         setSelectionAdded(false);
 
         const response = await fetch(
-          `http://localhost:5000/api/products/${id}`,
+          `https://vayukart-backend.onrender.com/api/products/${id}`,
           { signal: controller.signal },
         );
 

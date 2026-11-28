@@ -26,7 +26,7 @@ import {
 import { useAuth } from "../components/AuthContext";
 import { useTheme } from "../components/ThemeContext";
 
-const API_URL = "http://localhost:5000/api/admin";
+const API_URL = "https://vayukart-backend.onrender.com/api/admin";
 
 const formatCurrency = (amount = 0) =>
   new Intl.NumberFormat("en-IN", {

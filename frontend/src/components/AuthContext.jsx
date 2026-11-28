@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useState } from "react";
 import axios from "axios";
 
 const AuthContext = createContext(null);
-const API_URL = "http://localhost:5000/api/auth";
+const API_URL = "https://vayukart-backend.onrender.com/api/auth";
 
 const getSavedUser = () => {
   try {

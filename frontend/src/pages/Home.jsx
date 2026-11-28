@@ -26,7 +26,7 @@ import accessoriesCategory from "../assets/categories/accessories.png";
 import homeCategory from "../assets/categories/home-living.png";
 import audioCategory from "../assets/categories/audio.png";
 
-const API_URL = "http://localhost:5000/api/products";
+const API_URL = "https://vayukart-backend.onrender.com/api/products";
 
 const categories = [
   {

@@ -115,7 +115,7 @@ function Signup() {
 
     try {
       const response = await axios.post(
-        "http://localhost:5000/api/auth/register",
+        "https://vayukart-backend.onrender.com/api/auth/register",
         {
           fullName: formData.fullName.trim().replace(/\s+/g, " "),
           email: formData.email.trim().toLowerCase(),
